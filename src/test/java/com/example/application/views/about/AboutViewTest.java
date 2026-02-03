@@ -1,6 +1,7 @@
 package com.example.application.views.about;
 
 import com.example.application.AbstractAppTest;
+import com.github.mvysny.kaributesting.v10.MockAccessDeniedException;
 import com.vaadin.flow.component.UI;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -25,13 +26,14 @@ class AboutViewTest extends AbstractAppTest {
     @Test
     public void userCantSeeThis() {
         login("user", "user", Arrays.asList("user"));
-        final RuntimeException ex = assertThrows(RuntimeException.class, () -> {
+        final MockAccessDeniedException ex = assertThrows(MockAccessDeniedException.class, () -> {
             UI.getCurrent().navigate(AboutView.class);
         });
         if (!isProductionMode()) {
             assertTrue(ex.getMessage().contains("Access is denied by annotations on the view"), ex.getMessage());
         } else {
-            // no error message in production mode. This is by design: Vaadin avoids giving info to a potential attacker.
+            // no error message in production mode. This is by design: Vaadin avoids giving
+            // info to a potential attacker.
         }
     }
 }
