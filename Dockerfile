@@ -7,14 +7,14 @@
 # Uses Docker Multi-stage builds: https://docs.docker.com/build/building/multi-stage/
 
 # The "Build" stage. Copies the entire project into the container, into the /app/ folder, and builds it.
-FROM eclipse-temurin:17 AS BUILD
+FROM eclipse-temurin:21 AS BUILD
 COPY . /app/
 WORKDIR /app/
 RUN --mount=type=cache,target=/root/.m2 --mount=type=cache,target=/root/.vaadin ./mvnw clean test package -Pproduction
 # At this point, we have the app (executable jar file):  /app/target/my-hilla-app-1.0-SNAPSHOT.jar
 
 # The "Run" stage. Start with a clean image, and copy over just the app itself, omitting gradle, npm and any intermediate build files.
-FROM openjdk:21-bookworm
+FROM eclipse-temurin:21
 COPY --from=BUILD /app/target/vaadin-spring-karibu-testing-1.0-SNAPSHOT.jar /app/
 WORKDIR /app/
 EXPOSE 8080
