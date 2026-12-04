@@ -35,3 +35,10 @@ jobs:
     - name: Build with Maven
       run: ./mvnw -C -B -e -V clean install -Pproduction
 
+  design-tripwires:
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v3
+    - name: Check the design docs
+      run: design/verify_design_tripwires.sh
+
