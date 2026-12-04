@@ -44,7 +44,7 @@ Once the JAR file is built, you can run it using
 [v-herd.app](https://mvysny.github.io/shepherd-traefik/user/) builds the pushed commit with
 the Heroku Java buildpack, ignoring the `Dockerfile`. Three files drive it: `system.properties`
 picks Java 21, `.env` adds `-Pproduction` to the `./mvnw` build, and `Procfile` runs the JAR.
-The project needs 512 MB of memory: the JVM gets a 300 MB heap.
+The project runs with 400 MB of memory: the JVM gets a 320 MB heap.
 
 ## Project structure
 
