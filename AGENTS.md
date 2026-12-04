@@ -25,21 +25,22 @@ Every fact lives in exactly one of these; the others link to it.
 ## Invariants
 
 - **A test login sets both Spring's `SecurityContext` and the `FakeRequest`'s principal and roles.** Vaadin's view access check reads the request while `SecurityService` reads the context; set only one and the two disagree about who is logged in.
-- **Every route declares its access: `@AnonymousAllowed`, `@PermitAll` or `@RolesAllowed`.** Vaadin denies a route without one to everyone.
+- **Every route and every layout declares its access: `@AnonymousAllowed`, `@PermitAll` or `@RolesAllowed`.** Vaadin denies a route without one to everyone, and every view inside a layout without one.
+- **A static resource needs a `permitAll()` in `SecurityConfiguration`.** Vaadin's configurer denies every URL it isn't told about, and Karibu tests never pass the HTTP filter chain, so only a browser shows the 403.
 - **Views live under `com.example.application`.** `AbstractAppTest` discovers routes only there, so a view elsewhere is invisible to the tests.
 - **Tests pass in both dev and production mode.** `./mvnw test` runs them in dev mode, CI and the `Dockerfile` with `-Pproduction`, where Vaadin's access-denied exceptions carry no message.
 
 ## Module map
 
-- `com.example.application` — `Application`, the Spring Boot entry point and app shell (theme `myapp`).
-- `…security` — the `VaadinWebSecurity` setup with the login view and two in-memory users; `SecurityService`, static helpers over the `SecurityContext`.
+- `com.example.application` — `Application`, the Spring Boot entry point and app shell (theme `myapp`, plus the Lumo utility classes the drawer is laid out with).
+- `…security` — the `VaadinSecurityConfigurer` filter chain with the login view and two in-memory users; `SecurityService`, static helpers over the `SecurityContext`.
 - `…views` — `MainLayout` (drawer menu filtered by access) and one package per view: `helloworld`, `about`, `login`.
 - `src/test/java` — mirrors the main packages: `AbstractAppTest`, one test class per view, test-only fake services beside the view they fake.
 - `src/main/frontend/themes/myapp` — the theme's CSS.
 
 ## Conventions
 
-- **Vaadin Flow on Spring Boot, with Spring Security through `VaadinWebSecurity`; Java 21, Maven wrapper.**
+- **Vaadin Flow on Spring Boot, with Spring Security through `VaadinSecurityConfigurer`; Java 21, Maven wrapper.**
 - **Tests: Karibu-Testing on a real `@SpringBootTest` context, no browser.** Every UI test extends `AbstractAppTest` and logs in with its `login(user, pass, roles)`; Java lookups go through `LocatorJ` (`_get`, `_click`, `_setValue`, `_assertOne`).
 - **A fake service is a test-source subclass of the real one, bound as a `@Primary` bean in `AbstractAppTest.MyTestConfiguration`.**
 
@@ -52,6 +53,7 @@ Every fact lives in exactly one of these; the others link to it.
 - `./mvnw -C -B -e -V clean install -Pproduction` — what CI runs on push and pull request (`.github/workflows/maven.yml`, Temurin 21).
 - `design/verify_design_tripwires.sh` — checks this doc layer; CI runs it in a job of its own.
 - `Dockerfile` — builds and tests with `-Pproduction` inside the image; its header has the build and run commands.
+- `Procfile`, `system.properties`, `.env` — the v-herd.app build (Heroku Java buildpack through `./mvnw`, `-Pproduction`, tests skipped) and run; v-herd.app never reads the `Dockerfile`.
 
 ## Skills this project follows
 

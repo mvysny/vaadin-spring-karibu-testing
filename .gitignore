@@ -11,6 +11,7 @@
 # The following files are generated/updated by vaadin-maven-plugin
 node_modules/
 src/main/frontend/generated/
+src/main/bundles/
 
 # Browser drivers for local integration tests
 drivers/
@@ -18,3 +19,6 @@ drivers/
 error-screenshots/
 webpack.generated.js
 .npmrc
+
+# Playwright MCP snapshots and screenshots
+.playwright-mcp/

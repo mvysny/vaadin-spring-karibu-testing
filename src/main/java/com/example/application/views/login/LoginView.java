@@ -18,7 +18,7 @@ public class LoginView extends LoginOverlay implements BeforeEnterObserver {
     public LoginView() {
         setAction("login");
 
-        LoginI18n i18n = LoginI18n.createDefault();
+        LoginI18n i18n = new LoginI18n();
         i18n.setHeader(new LoginI18n.Header());
         i18n.getHeader().setTitle("My App");
         i18n.getHeader().setDescription("Login using user/user or admin/admin");

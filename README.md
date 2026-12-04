@@ -17,7 +17,7 @@ Demoes:
 - Demoes fake/test implementations for services. See the `AbstractAppTest.MyTestConfiguration`
   class for details.
 
-[Live demo running on v-herd](https://v-herd.eu/vaadin-spring-karibu-testing).
+[Live demo running on v-herd](https://vaadin-spring-karibu-testing.v-herd.app).
 
 ## Running the application
 
@@ -38,6 +38,13 @@ ready to be deployed. The file can be found in the `target` folder after the bui
 
 Once the JAR file is built, you can run it using
 `java -jar target/vaadin-spring-karibu-testing-1.0-SNAPSHOT.jar`
+
+### Hosting at v-herd.app
+
+[v-herd.app](https://mvysny.github.io/shepherd-traefik/user/) builds the pushed commit with
+the Heroku Java buildpack, ignoring the `Dockerfile`. Three files drive it: `system.properties`
+picks Java 21, `.env` adds `-Pproduction` to the `./mvnw` build, and `Procfile` runs the JAR.
+The project needs 512 MB of memory: the JVM gets a 300 MB heap.
 
 ## Project structure
 
